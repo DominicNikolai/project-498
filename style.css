@@ -3,11 +3,12 @@
 @layer normalize, base, demo, effect, directional, revert, explode;
 
 @layer explode {
-  nav, nav *:not(span) {
+  nav,
+  nav *:not(span) {
     transform-style: preserve-3d;
   }
   nav {
-    transition: transform 0.4s .3s ease-out;
+    transition: transform 0.4s 0.3s ease-out;
   }
   li {
     transition-property: translate, scale, transform, opacity;
@@ -85,10 +86,11 @@
 @layer directional {
   [data-directional='true'] {
     a {
-      
       span:not(:empty) {
         pointer-events: none;
-        text-shadow: 0 calc(var(--offset) * -1lh) var(--color), 0 calc(var(--offset) * 1lh) var(--color);
+        text-shadow:
+          0 calc(var(--offset) * -1lh) var(--color),
+          0 calc(var(--offset) * 1lh) var(--color);
       }
       &:hover:not(:has(.director:hover)) .director {
         clip-path: inset(100% 0 0 0);
@@ -96,7 +98,9 @@
       .director {
         position: absolute;
         inset: 0;
-        background: repeating-linear-gradient(65deg, #0000 0 4px, hsl(280 80% 40%) 4px 5px), hsl(280 80% 40% / 0.4);
+        background:
+          repeating-linear-gradient(65deg, #0000 0 4px, hsl(280 80% 40%) 4px 5px),
+          hsl(280 80% 40% / 0.4);
         z-index: 30;
         clip-path: inset(50% 0 0 0);
         opacity: 0;
@@ -130,7 +134,9 @@
 
     span:not(:empty) {
       display: inline-block;
-      text-shadow: 0 calc(var(--offset) * -1lh) var(--color), 0 calc(var(--offset) * 1lh) color-mix(in hsl, var(--color), #0000 80%);
+      text-shadow:
+        0 calc(var(--offset) * -1lh) var(--color),
+        0 calc(var(--offset) * 1lh) color-mix(in hsl, var(--color), #0000 80%);
       transition: translate 0.2s ease-out;
     }
   }
@@ -217,8 +223,9 @@
     display: grid;
     place-items: center;
     min-height: 100vh;
-    font-family: 'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue',
-      Helvetica, Arial, sans-serif, system-ui;
+    font-family:
+      'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue', Helvetica,
+      Arial, sans-serif, system-ui;
   }
 
   body::before {
@@ -228,11 +235,8 @@
     height: 100vh;
     width: 100vw;
     position: fixed;
-    background: linear-gradient(
-          90deg,
-          var(--line) 1px,
-          transparent 1px var(--size)
-        )
+    background:
+      linear-gradient(90deg, var(--line) 1px, transparent 1px var(--size))
         calc(var(--size) * 0.36) 50% / var(--size) var(--size),
       linear-gradient(var(--line) 1px, transparent 1px var(--size)) 0%
         calc(var(--size) * 0.32) / var(--size) var(--size);
